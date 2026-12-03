@@ -1,6 +1,7 @@
 import "./globals.css";
 import { Geist, Geist_Mono } from "next/font/google";
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import { Toaster } from "sonner";
 import { APP_TITLE, APP_DESCRIPTION } from "./core/config";
 import ThemeProvider from "./context/theme";
@@ -21,11 +22,13 @@ export const metadata: Metadata = {
   description: APP_DESCRIPTION,
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const nonce = (await headers()).get("x-nonce") ?? undefined;
+
   return (
     <html
       lang="en"
@@ -33,8 +36,13 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
-        {/* Apply saved / OS theme before first paint to avoid a flash */}
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        {/* Apply saved/OS theme before first paint to avoid a flash */}
+        {/* Browsers hide the nonce attribute after load, so skip the hydration check on it */}
+        <script
+          nonce={nonce}
+          suppressHydrationWarning
+          dangerouslySetInnerHTML={{ __html: themeInitScript }}
+        />
       </head>
       <body className="min-h-full flex flex-col bg-white dark:bg-zinc-950 text-zinc-900 dark:text-white">
         <ThemeProvider>
