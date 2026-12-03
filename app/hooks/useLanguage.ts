@@ -2,12 +2,11 @@
 
 import { useCallback, useEffect, useSyncExternalStore } from "react";
 import { TRANSLATIONS, type TranslationKey } from "../i18n/translations";
+import { LANGUAGE_CHANGE_EVENT, LANGUAGE_STORAGE_KEY } from "../core/config";
 
 export const LANGUAGES = ["EN", "FR"] as const;
 export type Language = typeof LANGUAGES[number];
 
-const STORAGE_KEY = "nss-language";
-const CHANGE_EVENT = "nss-language-change";
 const DEFAULT_LANGUAGE: Language = "EN";
 
 const isLanguage = (value: unknown): value is Language =>
@@ -31,7 +30,7 @@ const getSystemLanguage = (): Language => {
 
 const getLanguage = (): Language => {
   try {
-    const stored = localStorage.getItem(STORAGE_KEY);
+    const stored = localStorage.getItem(LANGUAGE_STORAGE_KEY);
     if (isLanguage(stored)) {
       return stored;
     }
@@ -47,12 +46,12 @@ const getServerLanguage = (): Language => DEFAULT_LANGUAGE;
 
 function subscribe(callback: () => void) {
   window.addEventListener("storage", callback); // other tabs
-  window.addEventListener(CHANGE_EVENT, callback); // this tab
+  window.addEventListener(LANGUAGE_CHANGE_EVENT, callback); // this tab
   window.addEventListener("languagechange", callback); // OS / browser language change
 
   return () => {
     window.removeEventListener("storage", callback);
-    window.removeEventListener(CHANGE_EVENT, callback);
+    window.removeEventListener(LANGUAGE_CHANGE_EVENT, callback);
     window.removeEventListener("languagechange", callback);
   };
 }
@@ -62,13 +61,13 @@ export default function useLanguage() {
 
   const setLanguage = useCallback((next: Language) => {
     try {
-      localStorage.setItem(STORAGE_KEY, next);
+      localStorage.setItem(LANGUAGE_STORAGE_KEY, next);
     } catch {
       // Storage unavailable, nothing to persist
     }
 
     // Notify every component using this hook
-    window.dispatchEvent(new Event(CHANGE_EVENT));
+    window.dispatchEvent(new Event(LANGUAGE_CHANGE_EVENT));
   }, []);
 
   const toggleLanguage = useCallback(() => {

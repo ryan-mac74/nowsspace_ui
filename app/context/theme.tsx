@@ -1,7 +1,8 @@
 "use client";
 
 import { createContext, useCallback, useEffect, useSyncExternalStore } from "react";
-import { MEDIA_QUERY, STORAGE_KEY } from "./themeScript";
+import { MEDIA_QUERY } from "./themeScript";
+import { THEME_STORAGE_KEY, THEME_CHANGE_EVENT } from "../core/config";
 
 export type Theme = "light" | "dark";
 export type ThemePreference = Theme | "system";
@@ -20,12 +21,11 @@ const CYCLE: Record<ThemePreference, ThemePreference> = {
   dark: "system",
 };
 
-const CHANGE_EVENT = "nss-theme-change";
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 function getPreference(): ThemePreference {
   try {
-    const saved = localStorage.getItem(STORAGE_KEY);
+    const saved = localStorage.getItem(THEME_STORAGE_KEY);
     return ((saved === "light") || (saved === "dark")) ? saved : "system";
   } catch {
     return "system";
@@ -40,12 +40,12 @@ function subscribe(callback: () => void) {
   const media = window.matchMedia(MEDIA_QUERY);
 
   window.addEventListener("storage", callback); // other tabs
-  window.addEventListener(CHANGE_EVENT, callback); // this tab
+  window.addEventListener(THEME_CHANGE_EVENT, callback); // this tab
   media.addEventListener("change", callback); // OS theme change
 
   return () => {
     window.removeEventListener("storage", callback);
-    window.removeEventListener(CHANGE_EVENT, callback);
+    window.removeEventListener(THEME_CHANGE_EVENT, callback);
     media.removeEventListener("change", callback);
   };
 }
@@ -61,15 +61,15 @@ export default function ThemeProvider({ children }: { children: React.ReactNode 
   const setTheme = useCallback((next: ThemePreference) => {
     try {
       if (next === "system") {
-        localStorage.removeItem(STORAGE_KEY);
+        localStorage.removeItem(THEME_STORAGE_KEY);
       } else {
-        localStorage.setItem(STORAGE_KEY, next);
+        localStorage.setItem(THEME_STORAGE_KEY, next);
       }
     } catch {
       // Storage unavailable, nothing to persist
     }
 
-    window.dispatchEvent(new Event(CHANGE_EVENT));
+    window.dispatchEvent(new Event(THEME_CHANGE_EVENT));
   }, []);
 
   const toggleTheme = useCallback(() => {
