@@ -55,10 +55,14 @@ export default function useAuth() {
     window.addEventListener("auth-logout", handleLogout);
     window.addEventListener("auth-login", handleLogin);
 
+    // Refresh token expired/revoked
+    window.addEventListener("auth-expired", handleLogout);
+
     return () => {
       // Clean up event listeners on unmount
       window.removeEventListener("auth-logout", handleLogout);
       window.removeEventListener("auth-login", handleLogin);
+      window.removeEventListener("auth-expired", handleLogout);
     };
   }, [fetchMe]);
 
@@ -69,6 +73,30 @@ export default function useAuth() {
       });
     } catch (error: unknown) {
       console.error("❌ Failed to log out:", error);
+      showErrorToast(t("toast.genericError"));
+    } finally {
+      setUser(null);
+
+      // Notify all instances of this hook to update their state
+      window.dispatchEvent(new Event("auth-logout"));
+
+      // Redirect user to homepage
+      router.push("/");
+
+      if (toast) {
+        showSuccessToast(t("toast.loggedOut"));
+      }
+    }
+  };
+
+  // Revoke every session of this user (all browsers/devices)
+  const logoutAllSessions = async (toast: boolean = true) => {
+    try {
+      await authFetch(`${SDK_URL}/auth/logout-all`, {
+        method: "POST",
+      });
+    } catch (error: unknown) {
+      console.error("❌ Failed to log out from all sessions:", error);
       showErrorToast(t("toast.genericError"));
     } finally {
       setUser(null);
@@ -216,6 +244,7 @@ export default function useAuth() {
     isAuthenticated: !!user,
     isLoading,
     logout,
+    logoutAllSessions,
     refetchMe: fetchMe,
     deleteAllAccounts,
     deleteAccount,

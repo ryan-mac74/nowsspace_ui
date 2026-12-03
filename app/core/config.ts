@@ -25,6 +25,17 @@ export const UI_URL = process.env.NEXT_PUBLIC_UI_URL!;
 export const SDK_URL = process.env.NEXT_PUBLIC_SDK_URL!;
 export const WS_URL = process.env.NEXT_PUBLIC_WS_URL!;
 
+// Auth Settings
+export const REFRESH_LOCK = "auth-refresh";
+
+// Cookies Names
+export const THEME_STORAGE_KEY = "nss-theme";
+export const THEME_PREFERENCE_STORAGE_KEY = "nss-theme-preference";
+export const THEME_CHANGE_EVENT = "nss-theme-change";
+
+export const LANGUAGE_STORAGE_KEY = "nss-language";
+export const LANGUAGE_CHANGE_EVENT = "nss-language-change";
+
 // Contact Info
 export const GITHUB_URL = process.env.NEXT_PUBLIC_GITHUB_URL!;
 export const LINKEDIN_URL = process.env.NEXT_PUBLIC_LINKEDIN_URL!;
