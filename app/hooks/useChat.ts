@@ -61,8 +61,8 @@ export function useChat(sdkUrl: string) {
                 const errorData = await res.json().catch(() => null);
                 console.warn(errorData?.detail || res.statusText);
 
-                // 503 / 429 = temporary overload, anything else = generic failure
-                const isBusy = (res.status === 503) || (res.status === 429);
+                // 503 / 504 / 429 = temporary overload, anything else = generic failure
+                const isBusy = [429, 503, 504].includes(res.status);
                 addErrorMessage(t(isBusy ? "chat.error.busy" : "chat.error.generic"));
             }
         } catch (error) {
