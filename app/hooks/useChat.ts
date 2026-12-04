@@ -1,24 +1,24 @@
 "use client";
 
 import { useState } from "react";
-import useLanguage from "./useLanguage";
+import type { TranslationKey } from "../i18n/translations";
 
 export type Message = {
     id: string;
     role: "user" | "ai";
     content: string;
+    errorKey?: TranslationKey;
 };
 
 export function useChat(sdkUrl: string) {
     const [messages, setMessages] = useState<Message[]>([]);
     const [isLoading, setIsLoading] = useState(false);
-    const { t } = useLanguage();
 
     // Show the error in the chat as an AI message
-    const addErrorMessage = (content: string) => {
+    const addErrorMessage = (errorKey: TranslationKey) => {
         setMessages((prev) => [
             ...prev,
-            { id: crypto.randomUUID(), role: "ai", content: `⚠️ ${content}` },
+            { id: crypto.randomUUID(), role: "ai", content: "", errorKey },
         ]);
     };
 
@@ -63,11 +63,11 @@ export function useChat(sdkUrl: string) {
 
                 // 503 / 504 / 429 = temporary overload, anything else = generic failure
                 const isBusy = [429, 503, 504].includes(res.status);
-                addErrorMessage(t(isBusy ? "chat.error.busy" : "chat.error.generic"));
+                addErrorMessage(isBusy ? "chat.error.busy" : "chat.error.generic");
             }
         } catch (error) {
             console.warn("❌ API Error:", error);
-            addErrorMessage(t("chat.error.generic"));
+            addErrorMessage("chat.error.generic");
         } finally {
             setIsLoading(false);
         }

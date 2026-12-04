@@ -77,7 +77,7 @@ export default function ChatContainer({ SDK_URL }: Props) {
                                         {msg.content}
                                     </p>
                                 ) : (
-                                    <AIMessage content={msg.content} />
+                                    <AIMessage content={msg.errorKey ? `⚠️ ${t(msg.errorKey)}` : msg.content} />
                                 )}
                             </div>
                         </div>
@@ -109,7 +109,7 @@ export default function ChatContainer({ SDK_URL }: Props) {
             </div>
 
             {/* Chat Prompt */}
-            <form onSubmit={handleSend} className="p-4 bg-white dark:bg-zinc-950 border-t border-zinc-200 dark:border-zinc-800">
+            <form onSubmit={handleSend} autoComplete="off" className="p-4 bg-white dark:bg-zinc-950 border-t border-zinc-200 dark:border-zinc-800">
                 <div className="relative flex items-center max-w-4xl mx-auto">
                     <input
                         type="text"
