@@ -79,6 +79,8 @@ const EN = {
   "chat.welcome": "Hello, what do you have in mind?",
   "chat.placeholder": "Ask me anything...",
   "chat.send": "Send message",
+  "chat.error.busy": "The AI is experiencing high demand right now -- Please try again in a moment",
+  "chat.error.generic": "Something went wrong while generating a response -- Please try again",
 
   // Code blocks
   "code.defaultLabel": "code",
@@ -196,6 +198,8 @@ const FR: Dictionary = {
   "chat.welcome": "Salut, qu'avez-vous en tête ?",
   "chat.placeholder": "Demandez n'importe quoi...",
   "chat.send": "Envoyer le message",
+  "chat.error.busy": "L'IA est très sollicitée en ce moment -- Veuillez réessayer dans un instant",
+  "chat.error.generic": "Une erreur est survenue lors de la génération de la réponse -- Veuillez réessayer",
 
   // Code blocks
   "code.defaultLabel": "code",

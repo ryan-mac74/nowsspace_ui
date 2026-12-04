@@ -1,5 +1,18 @@
 import { NextRequest, NextResponse } from "next/server";
 
+function originOf(url: string | undefined): string {
+    try {
+        return url ? new URL(url).origin : "";
+    } catch {
+        return "";
+    }
+}
+
+const API_ORIGINS = [
+    originOf(process.env.NEXT_PUBLIC_SDK_URL),
+    originOf(process.env.NEXT_PUBLIC_WS_URL),
+].filter(Boolean).join(" ");
+
 // Build the Content Security Policy for one request
 function buildCsp(nonce: string): string {
     const isDev = process.env.NODE_ENV === "development";
@@ -10,7 +23,7 @@ function buildCsp(nonce: string): string {
         "style-src 'self' 'unsafe-inline'",
         "img-src 'self' data: https:",
         "font-src 'self' data:",
-        "connect-src 'self' ws: wss: https:",
+        `connect-src 'self' ${API_ORIGINS} ws: wss: https:`,
         "object-src 'none'",
         "base-uri 'self'",
         "frame-ancestors 'none'",
