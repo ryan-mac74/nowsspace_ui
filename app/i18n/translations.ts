@@ -5,6 +5,11 @@ const EN = {
   "common.cancel": "Cancel",
   "common.you": "(You)",
 
+  // App update
+  "pwa.updateAvailable": "New version available. Update now?",
+  "pwa.updateNow": "Update",
+  "pwa.updateLater": "Later",
+
   // Language
   "language.switchTo": "Switch to {name}",
 
@@ -123,6 +128,11 @@ const FR: Dictionary = {
   // Common
   "common.cancel": "Annuler",
   "common.you": "(Vous)",
+
+  // App update
+  "pwa.updateAvailable": "Nouvelle version disponible. Mettre à jour maintenant?",
+  "pwa.updateNow": "Mettre à jour",
+  "pwa.updateLater": "Plus tard",
 
   // Language
   "language.switchTo": "Passer en {name}",

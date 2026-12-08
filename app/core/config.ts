@@ -24,6 +24,7 @@ export const APP_DESCRIPTION = process.env.NEXT_PUBLIC_APP_DESCRIPTION!;
 export const UI_URL = process.env.NEXT_PUBLIC_UI_URL!;
 export const SDK_URL = process.env.NEXT_PUBLIC_SDK_URL!;
 export const WS_URL = process.env.NEXT_PUBLIC_WS_URL!;
+export const SW_URL = process.env.NEXT_PUBLIC_SW_URL || "/custom-sw.js";
 
 // Auth Settings
 export const REFRESH_LOCK = "auth-refresh";
@@ -35,6 +36,10 @@ export const THEME_CHANGE_EVENT = "nss-theme-change";
 
 export const LANGUAGE_STORAGE_KEY = "nss-language";
 export const LANGUAGE_CHANGE_EVENT = "nss-language-change";
+
+// PWA Update Control
+export const PWA_UPDATE_DISMISSED_KEY = "nss-pwa-update-dismissed";
+export const PWA_DISMISS_COOLDOWN_MS = 24 * 60 * 60 * 1000; // 24 hours
 
 // Contact Info
 export const GITHUB_URL = process.env.NEXT_PUBLIC_GITHUB_URL!;
